@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up</title>
+    <link rel="stylesheet" href="login.css">
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+</head>
+
+<body>
+    <div class="wrapper">
+        <form id="signupForm">
+
+            <p id="connectionStatus" style="color: red; text-align: center; margin-top: 10px; display: none;">
+                لا يوجد اتصال بالإنترنت، تأكد من الشبكة وحاول مرة أخرى.
+           
+            </p>
+
+
+            <h1>Trainer Sign Up</h1>
+
+            <div class="input-box">
+                <input type="text" id="username" placeholder="Username" required>
+                <i class='bx bxs-user'></i>
+            </div>
+
+            <div class="input-box">
+                <input type="email" id="email" placeholder="Email" required>
+                <i class='bx bxs-envelope'></i>
+            </div>
+
+            <div class="input-box">
+                <input type="password" id="password" placeholder="Password" required>
+                <i class='bx bxs-lock-alt'></i>
+            </div>
+
+            <div class="input-box">
+                <input type="password" id="confirmPassword" placeholder="Confirm Password" required>
+                <i class='bx bxs-lock-alt'></i>
+            </div>
+
+            <button type="submit" class="btn">Sign Up as a trainer</button>
+
+            <div class="register-link">
+                <p>Already have an account? <a href="trainer-login.html">Login</a></p>
+            </div>
+        </form>
+    </div>
+
+    <!-- Firebase SDKs -->
+    
+
+    <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-firestore-compat.js"></script>
+
+    <script>
+        // Firebase config
+        const firebaseConfig = {
+            apiKey: "AIzaSyA27JC68iF6Nwgl8VFzgq8HFV_xOhrRfNk",
+            authDomain: "gym-website-4fc3f.firebaseapp.com",
+            projectId: "gym-website-4fc3f",
+            storageBucket: "gym-website-4fc3f.appspot.com",
+            messagingSenderId: "1036074001624",
+            appId: "1:1036074001624:web:88b2a75db71ad32583a3ad"
+        };
+
+        // Initialize Firebase
+        firebase.initializeApp(firebaseConfig);
+        const auth = firebase.auth();
+    
+
+        // Handle the signup form
+        const db = firebase.firestore(); // Firestore instance
+
+document.getElementById("signupForm").addEventListener("submit", function (e) {
+    e.preventDefault();
+
+    const username = document.getElementById("username").value;
+    const email = document.getElementById("email").value;
+    const password = document.getElementById("password").value;
+    const confirmPassword = document.getElementById("confirmPassword").value;
+
+    if (password !== confirmPassword) {
+        alert("كلمة المرور غير متطابقة");
+        return;
+    }
+
+    auth.createUserWithEmailAndPassword(email, password)
+        .then((userCredential) => {
+            const user = userCredential.user;
+
+            // إضافة بيانات المدرب إلى Firestore داخل Collection "trainers"
+            return db.collection("trainers").doc(user.uid).set({
+                username: username,
+                email: email,
+                uid: user.uid,
+                role: "trainer",
+                createdAt: firebase.firestore.FieldValue.serverTimestamp()
+            });
+        })
+        .then(() => {
+            alert("تم إنشاء حساب المدرب بنجاح!");
+            window.location.href = "home.html";
+        })
+        .catch((error) => {
+            alert("خطأ: " + error.message);
+        });
+});
+
+
+// دالة لفحص الاتصال بالإنترنت
+function checkConnection() {
+    const statusEl = document.getElementById("connectionStatus");
+    if (!navigator.onLine) {
+        statusEl.style.display = "block";
+    } else {
+        statusEl.style.display = "none";
+    }
+}
+
+// أول ما الصفحة تفتح
+checkConnection();
+
+// كل ما حالة الاتصال تتغير
+window.addEventListener('online', checkConnection);
+window.addEventListener('offline', checkConnection);
+
+
+
+
+
+    </script>
+</body>
+
+</html>

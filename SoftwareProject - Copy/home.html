@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    <!-- Lightbox CSS -->
+<link href="https://cdnjs.cloudflare.com/ajax/libs/lightbox2/2.11.4/css/lightbox.min.css" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+    <script type="module" src="firebaseauth.js"></script>
+    <title>FIT NATION</title>
+
+</head>
+
+<body>
+    <!-- Header Section Code -->
+    <header>
+
+      <a href="#home" class="logo">FIT <span>NATION</span></a>
+
+        <div class='bx bx-menu' id="menu-icon"></div>
+
+        <ul class="navbar">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#about">About Us</a></li>
+            <li><a href="#plans">Pricing</a></li>
+            <li><a href="#review">Review</a></li>
+        </ul>
+
+        <div class="top-btn" id="auth-buttons">
+            <div id="profile-container"></div>
+
+            <a href="trainer-login.html" class="nav-btn">Log in as Trainer</a>
+
+
+            <a href="sign-up.html" class="nav-btn">Sign Up</a>
+            <a href="login.html" class="nav-btn">Login</a>
+        </div>
+        
+        <div id="profile-container" style="display:none;">
+            <a href="">
+                <img id="profile-pic" src="Images/default-profile-pic.webp" alt="Profile" style="width: 40px; height: 40px; border-radius: 50%; cursor: pointer;">
+            </a>
+        </div>
+        
+        
+    </header>
+    <!-- Home section Code -->
+    <section class="home" id="home">
+        <div class="home-content" data-aos="zoom-in">
+            <h3>Build Your</h3>
+            <h1>Dream Physique</h1>
+            <h3><span class="multiple-text"></span></h3>
+
+            <p></p>
+
+            <a href="sign-up.html" class="btn">Join Us</a>
+
+        </div>
+
+        <div class="home-img" data-aos="zoom-in">
+            <img src="Images/Model.png" alt="Home Image">
+        </div>
+
+    </section>
+
+    <!-- Service Section Code -->
+
+    <section class="services" id="services">
+        <h2 class="heading" data-aos="zoom-in-down">Our <span>Services</span></h2>
+
+        <div class="services-content" data-aos="zoom-in-up">
+  
+            <div class="service-card">
+              <div class="card-inner">
+                <div class="card-front">
+                  <img src="Images/How to Use The 'PPL’ Method to Build Full-Body Muscle, Fast.jpeg" alt="">
+                  <h4>Personal Training</h4>
+                </div>
+                <div class="card-back">
+                  <h4>Personal Training</h4>
+                  <a href="booking.html?session=Personal%20Training" class="btn">Book now</a>
+                </div>
+              </div>
+            </div>
+            
+        
+
+        <div class="service-card">
+            <div class="card-inner">
+              <div class="card-front">
+                <img src="Images/Men’s Yoga_ Stretches for Strength.jpeg" alt="">
+                <h4>Yoga Classes</h4>
+              </div>
+              <div class="card-back">
+                <h4>Yoga Classes</h4>
+                <a href="booking.html?session=Yoga%20Classes" class="btn">Book now</a>
+              </div>
+            </div>
+          </div>
+      
+
+      <div class="service-card">
+        <div class="card-inner">
+          <div class="card-front">
+            <img src="Images/Shifting content!.jpeg" alt="">
+            <h4>Belly Dancing</h4>
+          </div>
+          <div class="card-back">
+            <h4>Belly Dancing</h4>
+            <a href="booking.html?session=Belly%20Dancing" class="btn">Book now</a>
+          </div>
+        </div>
+      </div>
+  
+
+  <div class="service-card">
+    <div class="card-inner">
+      <div class="card-front">
+        <img src="Images/Planche Training.jpeg" alt="">
+        <h4>Online Coaching</h4>
+      </div>
+      <div class="card-back">
+        <h4>Online Coaching</h4>
+        <a href="booking.html?session=Online%20Coaching" class="btn">Book Now</a>
+
+      </div>
+    </div>
+  </div>
+
+
+<div class="service-card">
+    <div class="card-inner">
+      <div class="card-front">
+        <img src="/Images/Man-M.jpg" alt="">
+        <h4>MMA</h4>
+      </div>
+      <div class="card-back">
+        <h4>MMA</h4>
+        <a href="booking.html?session=MMA" class="btn">Book Now</a>
+      </div>
+    </div>
+  </div>
+
+
+<div class="service-card">
+    <div class="card-inner">
+      <div class="card-front">
+        <img src="/Images/Man-M.jpg" alt="">
+        <h4>Functional Training</h4>
+      </div>
+      <div class="card-back">
+        <h4>Functional Training</h4>
+        <a href="booking.html?session=Functional%20Training" class="btn">Book Now</a>
+      </div>
+    </div>
+  </div>
+
+           
+<div class="service-card">
+    <div class="card-inner">
+      <div class="card-front">
+        <img src="/Images/Man-M.jpg" alt="">
+        <h4>Nutrition</h4>
+      </div>
+      <div class="card-back">
+        <h4>Nutrition 
+        </h4>
+    
+        <h4>note:Nutrition and training go hand in hand</h4>
+        <a href="booking.html?session=Nutrition" class="btn">Book now</a>
+      </div>
+    </div>
+  </div>
+
+            
+        </div>
+    </section>
+
+    <!-- About Section Code -->
+
+   
+
+
+        <section class="about" id="about">
+            <div class="about-img" data-aos="zoom-in-down">
+                <img src="/Images/604.jpeg" alt="about-img">
+            </div>
+            <div class="about-content" data-aos="zoom-in-up">
+                <h2 class="heading">Why Choose Us?</h2>
+        
+                <p>Our Diverse Membership base creates a friendly and supportive atmosphere, where you can make friends and stay motivated.</p>
+        
+                <div class="branch-info">
+                    
+                    <h3 class="men">🏋️‍♂️ Men Branch Location</h3>
+                    <p><strong><i class='bx bx-map'></i>Location:</strong> 15 El Tayaran St., Nasr City, Cairo</p>
+                    <p><strong><i class='bx bx-phone'></i>Phone:</strong> 0100-123-4567</p>
+                </div>
+        
+                <div class="branch-info">
+                    <h3 class="women">💪 Women Branch Location</h3>
+                    <p><strong><i class='bx bx-map'></i>Location:</strong> 22 El Nozha St., Heliopolis, Cairo</p>
+                    <p><strong><i class='bx bx-phone'></i>Phone:</strong> 0100-987-6543</p>
+                </div>
+        
+                <a href="home.html#services" class="btn">Book a free session</a>
+            </div>
+
+
+           
+              
+
+
+
+
+
+
+
+
+        </section>
+        
+
+        <h2 class="heading" data-aos="fade-up">Gallery</h2>
+
+        <div class="gallery" data-aos="zoom-in-up">
+          <a href="Images/Gym-S.jpg" data-lightbox="gym-gallery" data-title="Gym View 1">
+            <img src="Images/Gym-S.jpg" alt="Gym-S.jpg">
+          </a>
+          <a href="Images/Gym-S.jpg" data-lightbox="gym-gallery" data-title="Gym View 2">
+            <img src="Images/Gym-S.jpg" alt="Gym-S.jpg">
+          </a>
+          <a href="Images/Gym-S.jpg" data-lightbox="gym-gallery" data-title="Gym View 3">
+            <img src="Images/Gym-S.jpg" alt="Gym Image 3">
+          </a>
+          <a href="Images/Gym-S.jpg" data-lightbox="gym-gallery" data-title="Gym View 4">
+            <img src="Images/Gym-S.jpg" alt="Gym Image 4">
+          </a>
+        </div>
+        
+
+
+</div>
+
+
+
+
+
+
+    </section>
+
+    <!-- Pricing Section Code -->
+    <section class="plans" id="plans">
+        <h2 class="heading" data-aos="zoom-in-down">Our <span>Plans</span></h2>
+
+        <div class="plans-content" data-aos="zoom-in-up">
+            <div class="box">
+                <h3>Basic</h3>
+                <h2><span>$150/3 Months</span></h2>
+                <ul>
+                    <li>Smart Workout Plan</li>
+                    <li>At Home workout</li>
+                </ul>
+                <a href="payment.html">
+                    Join Now
+                    <i class='bx bx-right-arrow-alt'></i>
+                </a>
+            </div>
+
+            <div class="box">
+                <h3>Gymawy</h3>
+                <h2><span>$500/6 Months</span></h2>
+                <ul>
+                    <li>Weekly Follow-up</li>
+                    <li>Smart Workout Plan</li>
+                    <li>At Home workout</li>
+                </ul>
+                <a href="payment.html">
+                    Join Now
+                    <i class='bx bx-right-arrow-alt'></i>
+                </a>
+            </div>
+
+            <div class="box">
+                <h3>Monster</h3>
+                <h2><span>$900/Year</span></h2>
+                <ul>
+                    <li>Elite Diet Plans</li>
+                    <li>Daily Follow-up</li>
+                    <li>Proffesional Workout Plan</li>
+                    <li>At Home workout</li>
+                </ul>
+                <a href="payment.html">
+                    Join Now
+                    <i class='bx bx-right-arrow-alt'></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Review Section Code -->
+
+    <section class="review" id="review">
+        <div class="review-box">
+            <h2 class="heading" data-aos="zoom-in-down">Client <span>Reviews</span></h2>
+            <div class="wrapper" data-aos="zoom-in-up">
+                <div class="review-item">
+                    <img src="/Images/Abdo.png" alt="">
+                    <h2>Abdo</h2>
+                    <div class="rating">
+                        <i class='bx bxs-star' id="Star"></i>
+                        <i class='bx bxs-star' id="Star"></i>
+                        <i class='bx bxs-star' id="Star"></i>
+                        <i class='bx bxs-star' id="Star"></i>
+                        <i class='bx bxs-star' id="Star"></i>
+                    </div>
+
+                    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Hic, repellat.</p>
+
+                </div>
+
+                <div class="review-item">
+                    <img src="/Images/joo.jpg" alt="">
+                    <h2>Youssef</h2>
+                    <div class="rating">
+                        <i class='bx bxs-star' id="Star"></i>
+                        <i class='bx bxs-star' id="Star"></i>
+                        <i class='bx bxs-star' id="Star"></i>
+                        <i class='bx bxs-star' id="Star"></i>
+                        <i class='bx bxs-star' id="Star"></i>
+                    </div>
+
+                    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Hic, repellat.</p>
+
+                </div>
+
+                <div class="review-item">
+                    <img src="/Images/Hady2.jpg" alt="">
+                    <h2>Hady</h2>
+                    <div class="rating">
+                        <i class='bx bxs-star' id="Star"></i>
+                        <i class='bx bxs-star' id="Star"></i>
+                        <i class='bx bxs-star' id="Star"></i>
+                        <i class='bx bxs-star' id="Star"></i>
+                        <i class='bx bxs-star' id="Star"></i>
+                    </div>
+
+                    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Hic, repellat.</p>
+
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer Section Code -->
+    <footer class="footer">
+        <div class="social">
+            <a href="#"><i class='bx bxl-facebook'></i></a>
+            <a href="#"><i class='bx bxl-instagram'></i></a>
+            <a href="#"><i class='bx bxl-whatsapp'></i></a>
+        </div>
+
+        <p class="copyright">
+            &copy; FIT NATION - All Rights Reserved
+        </p>
+    </footer>
+
+    <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+    <script>
+        AOS.init({
+            offset: 300,
+            duration: 1400,
+        });
+    </script>
+    <script src="https://unpkg.com/typed.js@2.1.0/dist/typed.umd.js"></script>
+    <script src="script.js"></script>
+
+
+
+
+
+    <!-- Firebase SDKs -->
+<script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-auth-compat.js"></script>
+
+<script>
+  const firebaseConfig = {
+    apiKey: "AIzaSyA27JC68iF6Nwgl8VFzgq8HFV_xOhrRfNk",
+    authDomain: "gym-website-4fc3f.firebaseapp.com",
+    projectId: "gym-website-4fc3f",
+    storageBucket: "gym-website-4fc3f.appspot.com",
+    messagingSenderId: "1036074001624",
+    appId: "1:1036074001624:web:88b2a75db71ad32583a3ad"
+  };
+
+  firebase.initializeApp(firebaseConfig);
+  const auth = firebase.auth();
+
+
+  auth.onAuthStateChanged((user) => {
+    if (user) {
+      document.querySelector(".top-btn").style.display = "none";
+
+      const profileContainer = document.createElement("div");
+      profileContainer.id = "profile-container";
+      profileContainer.style.display = "block";
+
+      const profileImg = document.createElement("img");
+      profileImg.id = "profile-pic";
+      profileImg.src = user.photoURL || "Images/default-profile-pic.webp"; // صورة افتراضية لو مفيش
+      profileImg.style.width = "40px";
+      profileImg.style.height = "40px";
+      profileImg.style.borderRadius = "50%";
+      profileImg.style.cursor = "pointer";
+      profileImg.addEventListener("click", () => {
+        window.location.href = "profile0.html";  //تغيير وجهة الصفحه لما ادوس علي البروفايل
+      });
+
+      profileContainer.appendChild(profileImg);
+      document.querySelector("header").appendChild(profileContainer);
+    }
+
+  });
+</script>
+
+
+
+<!-- Lightbox JS -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/lightbox2/2.11.4/js/lightbox.min.js"></script>
+
+
+
+<!-- scrolling GSAP -->
+
+
+
+
+
+
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+
+
+
+
+
+</body>
+
+</html>

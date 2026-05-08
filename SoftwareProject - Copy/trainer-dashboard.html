@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Trainer Dashboard</title>
+  <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #121212;
+      color: white;
+      margin: 0;
+      padding: 0;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 2rem;
+    }
+
+    h1, h2 {
+      text-align: center;
+      margin-bottom: 1rem;
+    }
+
+    .session-card {
+      background-color: #1e1e1e;
+      border: 1px solid #333;
+      padding: 20px;
+      margin-bottom: 15px;
+      border-radius: 12px;
+      box-shadow: 0 0 8px rgba(255, 255, 255, 0.1);
+    }
+
+    .session-card h3 {
+      margin-top: 0;
+      color: #00ffcc;
+    }
+
+    .session-card p {
+      margin: 5px 0;
+    }
+
+    button {
+      margin-top: 10px;
+      padding: 8px 16px;
+      border: none;
+      background-color: #00ffcc;
+      color: black;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .profile-card {
+      background-color: #1e1e1e;
+      border-radius: 12px;
+      padding: 20px;
+      box-shadow: 0 0 8px rgba(255, 255, 255, 0.1);
+      margin-top: 2rem;
+    }
+
+    .input-box {
+      margin-bottom: 1rem;
+    }
+
+    .input-box input,
+    .input-box textarea {
+      width: 100%;
+      padding: 10px;
+      border: none;
+      border-radius: 6px;
+      margin-top: 5px;
+    }
+
+    .subscribe-button {
+      background-color: #00ffcc;
+      color: black;
+      padding: 10px 20px;
+      border-radius: 6px;
+      cursor: pointer;
+      border: none;
+    }
+
+    label {
+      color: white;
+    }
+  </style>
+</head>
+<body>
+  <section class="container">
+    <h1>Trainer Dashboard</h1>
+    <div id="sessions-container">Loading sessions...</div>
+
+    <div class="profile-card">
+      <h2 class="heading" style="text-align: center; margin-bottom: 1rem;">Create <span>Workout Plan</span></h2>
+      <form id="planForm" class="form-box">
+        <div class="input-box">
+          <label for="userId">Select Member ID:</label>
+          <input type="text" id="userId" placeholder="Enter Member UID" required>
+        </div>
+
+        <div class="input-box">
+          <label for="planName">Plan Name:</label>
+          <input type="text" id="planName" placeholder="Plan name" required>
+        </div>
+
+        <div class="input-box">
+          <label for="duration">Duration (e.g. 4 weeks):</label>
+          <input type="text" id="duration" required>
+        </div>
+
+        <div class="input-box">
+          <label for="days">Workout Days (comma separated):</label>
+          <input type="text" id="days" placeholder="e.g. Monday, Wednesday">
+        </div>
+
+        <div class="input-box">
+          <label for="exercises">Exercises (comma separated):</label>
+          <textarea id="exercises" placeholder="e.g. Push-ups, Plank, Squats"></textarea>
+        </div>
+
+        <button type="submit" class="subscribe-button">Assign Plan</button>
+      </form>
+    </div>
+  </section>
+
+  <script>
+    const firebaseConfig = {
+      apiKey: "AIzaSyA27JC68iF6Nwgl8VFzgq8HFV_xOhrRfNk",
+      authDomain: "gym-website-4fc3f.firebaseapp.com",
+      projectId: "gym-website-4fc3f",
+    };
+    firebase.initializeApp(firebaseConfig);
+    const auth = firebase.auth();
+    const db = firebase.firestore();
+
+    auth.onAuthStateChanged(user => {
+      if (user) {
+        loadTrainerSessions(user.uid);
+      } else {
+        window.location.href = "login.html";
+      }
+    });
+
+    function loadTrainerSessions(trainerId) {
+      db.collection("bookings")
+        .where("trainerId", "==", trainerId)
+        .get()
+        .then(snapshot => {
+          const container = document.getElementById("sessions-container");
+          container.innerHTML = "";
+
+          if (snapshot.empty) {
+            container.innerHTML = "<p>No sessions assigned to you.</p>";
+            return;
+          }
+
+          snapshot.forEach(doc => {
+            const data = doc.data();
+            const div = document.createElement("div");
+            div.className = "session-card";
+            div.innerHTML = `
+              <h3>Session with ${data.memberName}</h3>
+              <p>Plan: ${data.plan}</p>
+              <p>Time: ${data.sessionTime}</p>
+              <p>Status: ${data.status || 'scheduled'}</p>
+              <button onclick="startSession('${doc.id}')">Start Session</button>
+            `;
+            container.appendChild(div);
+          });
+        });
+    }
+
+    function startSession(bookingId) {
+      db.collection("bookings").doc(bookingId).update({
+        status: "in_progress",
+        startedAt: new Date()
+      }).then(() => {
+        alert("Session started.");
+        location.reload();
+      });
+
+
+     
+    }
+
+
+    document.getElementById("planForm").addEventListener("submit", function (e) {
+  e.preventDefault();
+
+  const userId = document.getElementById("userId").value.trim();
+  const planName = document.getElementById("planName").value.trim();
+  const duration = document.getElementById("duration").value.trim();
+  const days = document.getElementById("days").value.trim().split(",").map(d => d.trim());
+  const exercises = document.getElementById("exercises").value.trim().split(",").map(e => e.trim());
+
+  if (!userId || !planName || !duration || days.length === 0 || exercises.length === 0) {
+    alert("Please fill in all fields.");
+    return;
+  }
+
+  const planData = {
+    trainerId: auth.currentUser.uid,
+    planName,
+    duration,
+    days,
+    exercises,
+    assignedAt: new Date()
+  };
+
+  console.log("Assigning plan to:", userId);
+  console.log("Plan data:", planData);
+
+  // تأكد من إنشاء الوثيقة لو مش موجودة
+  db.collection("users").doc(userId).set({}, { merge: true }).then(() => {
+    return db.collection("users").doc(userId).collection("workoutPlans").add(planData);
+  })
+  .then(() => {
+    alert("Workout plan assigned successfully!");
+    document.getElementById("planForm").reset();
+  })
+  .catch(error => {
+    console.error("Error assigning plan: ", error);
+    alert("Failed to assign workout plan.");
+  });
+});
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  </script>
+</body>
+
+
+
+
+
+
+</html>

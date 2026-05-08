@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Booking</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://unpkg.com/aos@2.3.1/dist/aos.css" />
+
+  <style>
+    .booking-section {
+      min-height: 100vh;
+      background: var(--bg-color);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 50px 20px;
+      text-align: center;
+      color: var(--text-color);
+    }
+
+    .booking-section h1 {
+      font-size: 4rem;
+      margin-bottom: 30px;
+      color: var(--main-color);
+    }
+
+    .qr-container img {
+      width: 250px;
+      height: 250px;
+      margin-bottom: 20px;
+      border: 5px solid var(--main-color);
+      border-radius: 20px;
+    }
+
+    .message {
+      font-size: 1.8rem;
+      font-weight: bold;
+      color: var(--text-color);
+      margin-bottom: 20px;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 10px 20px;
+      background: var(--main-color);
+      color: #fff;
+      border-radius: 10px;
+      text-decoration: none;
+      transition: 0.3s;
+      margin: 10px;
+    }
+
+    .btn:hover {
+      background: #fff;
+      color: var(--main-color);
+      border: 1px solid var(--main-color);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      background: var(--main-color);
+      color: white;
+      padding: 15px 25px;
+      border-radius: 10px;
+      font-size: 16px;
+      display: none;
+      z-index: 999;
+    }
+  </style>
+</head>
+<body>
+    <section class="booking-section">
+      <h1 data-aos="fade-down">Your QR code is here</h1>
+  
+      <div class="qr-container" id="qr-container" data-aos="zoom-in"></div>
+  
+      <p class="message" id="booking-message"></p>
+  
+      <a href="home.html" class="btn">Back to Home</a>
+      <a id="downloadBtn" class="btn" style="display: none;">Download QR Code</a>
+    </section>
+  
+    <div class="toast" id="toast">Booking successful!</div>
+  
+    <!-- Firebase & QR Code Scripts -->
+    <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-firestore-compat.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/qrcode/build/qrcode.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  
+    <script>
+      AOS.init();
+  
+      // Firebase config
+      const firebaseConfig = {
+        apiKey: "AIzaSyA27JC68iF6Nwgl8VFzgq8HFV_xOhrRfNk",
+        authDomain: "gym-website-4fc3f.firebaseapp.com",
+        projectId: "gym-website-4fc3f",
+        storageBucket: "gym-website-4fc3f.appspot.com",
+        messagingSenderId: "1036074001624",
+        appId: "1:1036074001624:web:88b2a75db71ad32583a3ad"
+      };
+  
+      firebase.initializeApp(firebaseConfig);
+      const auth = firebase.auth();
+      const db = firebase.firestore();
+  
+      const qrContainer = document.getElementById("qr-container");
+      const messageEl = document.getElementById("booking-message");
+      const downloadBtn = document.getElementById("downloadBtn");
+      const toast = document.getElementById("toast");
+  
+      function showToast(msg) {
+        toast.textContent = msg;
+        toast.style.display = "block";
+        setTimeout(() => (toast.style.display = "none"), 3000);
+      }
+  
+      function generateQR(data) {
+        QRCode.toDataURL(data).then(url => {
+          const img = document.createElement("img");
+          img.src = url;
+          qrContainer.innerHTML = '';
+          qrContainer.appendChild(img);
+  
+          downloadBtn.href = url;
+          downloadBtn.download = "my_qr_code.png";
+          downloadBtn.style.display = "inline-block";
+        });
+      }
+  
+      // Get sessionId from URL
+      const urlParams = new URLSearchParams(window.location.search);
+      const sessionId = urlParams.get("session") || "General";
+  
+      auth.onAuthStateChanged(user => {
+        if (user) {
+          const uid = user.uid;
+          const email = user.email;
+  
+          const userRef = db.collection("users").doc(uid);
+          userRef.get().then(userDoc => {
+            if (userDoc.exists) {
+              const userData = userDoc.data();
+              const name = userData.name || "Unknown";
+              const plan = userData.plan || null;
+  
+              // Check if user already booked this session
+              db.collection("bookings")
+                .where("uid", "==", uid)
+                .where("sessionId", "==", sessionId)
+                .get()
+                .then(snapshot => {
+                  if (!snapshot.empty) {
+                    const qrData = snapshot.docs[0].data().qrCode;
+                    generateQR(qrData);
+                    messageEl.textContent = "You have already booked this session.";
+                  } else {
+                    const qrCodeData = `Booking-${uid}-${sessionId}-${Date.now()}`;
+                    const bookingData = {
+                      uid: uid,
+                      name: name,
+                      email: email,
+                      plan: plan,
+                      sessionId: sessionId,
+                      qrCode: qrCodeData,
+                      timestamp: firebase.firestore.FieldValue.serverTimestamp()
+                    };
+  
+                    db.collection("bookings").add(bookingData).then(() => {
+                      generateQR(qrCodeData);
+                      showToast("Booking successful!");
+                      messageEl.textContent = "Booking successful!";
+                    });
+                  }
+                });
+            } else {
+              alert("User data not found. you must subscribe in a plane first");
+            }
+          }).catch(error => {
+            console.error("Error getting user data:", error);
+            alert("Something went wrong.");
+          });
+        } else {
+          window.location.href = "login.html";
+        }
+      });
+    </script>
+  </body>
+  
+</html>

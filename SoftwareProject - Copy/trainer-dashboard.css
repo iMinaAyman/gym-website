@@ -1,0 +1,68 @@
+.wrapper {
+    max-width: 500px;
+    margin: 50px auto;
+    padding: 30px;
+    background: #222;
+    border-radius: 12px;
+    box-shadow: 0 0 15px rgba(0, 0, 0, 0.4);
+    color: #fff;
+  }
+  
+  .heading {
+    text-align: center;
+    font-size: 32px;
+    margin-bottom: 20px;
+    color: #fff;
+  }
+  
+  .heading span {
+    color: #00ffb3;
+  }
+  
+  .form-box {
+    display: flex;
+    flex-direction: column;
+  }
+  
+  .input-box {
+    margin-bottom: 15px;
+    display: flex;
+    flex-direction: column;
+  }
+  
+  .input-box label {
+    margin-bottom: 5px;
+    font-weight: bold;
+  }
+  
+  .input-box input,
+  .input-box textarea {
+    padding: 10px;
+    border: none;
+    border-radius: 6px;
+    background: #333;
+    color: #fff;
+    font-size: 14px;
+  }
+  
+  .input-box textarea {
+    resize: vertical;
+    min-height: 80px;
+  }
+  
+  .btn {
+    padding: 10px;
+    background: #00ffb3;
+    border: none;
+    color: #000;
+    font-weight: bold;
+    font-size: 16px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: 0.3s ease;
+  }
+  
+  .btn:hover {
+    background: #00c496;
+  }
+  

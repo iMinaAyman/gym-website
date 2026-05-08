@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login</title>
+    <link rel="stylesheet" href="login.css">
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+</head>
+
+<body>
+
+    <div class="wrapper">
+        <form id="loginForm">
+           
+           
+           
+            <p id="connectionStatus" style="color: red; text-align: center; margin-top: 10px; display: none;">
+                لا يوجد اتصال بالإنترنت، تأكد من الشبكة وحاول مرة أخرى.
+           
+            </p>
+           
+            
+
+
+            <h1>Login</h1>
+            <div class="input-box">
+                <input type="email" id="email" placeholder="Email" required>
+                <i class='bx bxs-user'></i>
+            </div>
+
+            <div class="input-box">
+                <input type="password" id="password" placeholder="Password" required>
+                <i class='bx bxs-lock-alt'></i>
+            </div>
+
+            <div class="remember-forgot">
+                <label><input type="checkbox"> Remember me</label>
+                <a href="forgot.html">Forgot password?</a>
+            </div>
+
+            <button type="submit" class="btn">Login</button>
+
+            <div class="register-link">
+                <p>Don't have an account? <a href="sign-up.html">Sign Up</a></p>
+            </div>
+        </form>
+    </div>
+
+    <!-- Firebase SDKs -->
+    <!-- Firebase SDK compat version -->
+<script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-auth-compat.js"></script>
+
+    <script>
+        // Firebase config (بدّل القيم دي بالقيم من Firebase project بتاعك)
+        const firebaseConfig = {
+  apiKey: "AIzaSyA27JC68iF6Nwgl8VFzgq8HFV_xOhrRfNk",
+  authDomain: "gym-website-4fc3f.firebaseapp.com",
+  projectId: "gym-website-4fc3f",
+  storageBucket: "gym-website-4fc3f.firebasestorage.app",
+  messagingSenderId: "1036074001624",
+  appId: "1:1036074001624:web:88b2a75db71ad32583a3ad"
+};
+
+        // تهيئة Firebase
+        firebase.initializeApp(firebaseConfig);
+        const auth = firebase.auth();
+
+        // التعامل مع الفورم
+        document.getElementById("loginForm").addEventListener("submit", function (e) {
+            e.preventDefault();
+
+            console.log("🚀 تم الضغط على زر تسجيل الدخول");
+            
+            const email = document.getElementById("email").value;
+            const password = document.getElementById("password").value;
+
+            auth.signInWithEmailAndPassword(email, password)
+                .then((userCredential) => {
+                    alert("تم تسجيل الدخول بنجاح!");
+                    window.location.href = "home.html"; // وجّه المستخدم
+                })
+                .catch((error) => {
+                    alert("خطأ: " + error.message);
+                });
+        });
+
+
+
+
+ // دالة لفحص الاتصال بالإنترنت
+function checkConnection() {
+    const statusEl = document.getElementById("connectionStatus");
+    if (!navigator.onLine) {
+        statusEl.style.display = "block";
+    } else {
+        statusEl.style.display = "none";
+    }
+}
+
+// أول ما الصفحة تفتح
+checkConnection();
+
+// كل ما حالة الاتصال تتغير
+window.addEventListener('online', checkConnection);
+window.addEventListener('offline', checkConnection);
+
+
+    </script>
+
+
+
+</body>
+
+</html>

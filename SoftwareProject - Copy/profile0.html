@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile Page</title>
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    <link rel="stylesheet" href="account.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+
+
+
+
+
+
+
+
+
+
+
+<body>
+
+    
+
+    <div class="container">
+        <button class="back-button" onclick="location.href='../home.html'">
+
+            <span class="arrow">←</span>
+            Back to Home
+        </button>
+
+        <div class="profile-card">
+            <div class="profile-image">
+                <img id="avatar" src="Images/default-profile-pic.webp"
+                    alt="Profile">
+                <button class="upload-button">Upload Avatar</button>
+                <input type="file" id="avatar-input" accept="image/*" style="display: none;">
+            </div>
+
+            <div class="profile-info">
+                <h1>Xerevona</h1>
+            </div>
+
+            <div class="info-row">
+              <p><i class='bx bx-envelope'></i> <strong>Email:</strong> <span id="email"></span></p>
+              <p><i class='bx bx-check-circle'></i> <strong>Plan:</strong> <span id="user-plan"></span></p>
+            </div>
+            
+            
+
+            <div class="trainer-section">
+                <h3>Trainer</h3>
+                <div class="trainer-card">
+                    <img src=""
+                        alt="Trainer">
+                    <div class="trainer-info">
+                        <h4></h4>
+                        <p></p>
+                    </div>
+                </div>
+            </div>
+
+
+            <a href="home.html#plans">
+              <button class="subscribe-button">Subscribe To a Plan Now!</button>
+            </a>
+            <button class="logout-button">Log Out</button>
+            
+          
+            <div class="teams-section">
+                <h3>
+                    <i class='bx bx-dumbbell'></i>
+                    Subscribed Plans
+                </h3>
+                
+            </div>
+        </div>
+    </div>
+
+
+
+<!-- Firebase SDKs -->
+ 
+    <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-storage-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-firestore-compat.js"></script>
+
+
+    <script src="a-script.js">
+    </script>
+
+
+
+<script>
+  // 1. Firebase Config - 
+  const firebaseConfig = {
+            apiKey: "AIzaSyA27JC68iF6Nwgl8VFzgq8HFV_xOhrRfNk",
+            authDomain: "gym-website-4fc3f.firebaseapp.com",
+            projectId: "gym-website-4fc3f",
+            storageBucket: "gym-website-4fc3f.appspot.com",
+            messagingSenderId: "1036074001624",
+            appId: "1:1036074001624:web:88b2a75db71ad32583a3ad"
+        };
+
+        // Initialize Firebase
+        firebase.initializeApp(firebaseConfig);
+        const auth = firebase.auth();
+  const db = firebase.firestore();
+
+  // 2. تابع تسجيل الدخول وجلب بيانات البروفايل
+  auth.onAuthStateChanged(user => {
+
+    
+    if (user) {
+      const uid = user.uid;
+      document.getElementById("email").textContent = user.email;
+
+     
+      db.collection("users").doc(uid).get().then(doc => {
+        if (doc.exists) {
+          const data = doc.data();
+          document.getElementById("location").textContent = data.location || "Not set";
+          document.getElementById("user-plan").textContent = data.plan || "Not subscribed";
+
+// ✅ تحميل صورة البروفايل إذا كانت محفوظة
+if (data.avatar) {
+  document.getElementById("avatar").src = data.avatar;
+} else {
+  document.getElementById("avatar").src = "default-avatar.png"; // أو أي صورة افتراضية
+}
+
+
+        } else {
+          document.getElementById("location").textContent = "No profile found";
+          document.getElementById("user-plan").textContent = "No plan";
+        }
+      });
+
+
+
+// من payments collection (آخر اشتراك)
+db.collection("payments")
+  .where("uid", "==", uid)
+  .orderBy("timestamp", "desc")
+  .limit(1)
+  .get()
+  .then(querySnapshot => {
+    if (!querySnapshot.empty) {
+      const latestPayment = querySnapshot.docs[0].data();
+      document.getElementById("user-plan").textContent = latestPayment.plan || "No Plan";
+
+      // ✅ إخفاء رسالة "لم تشترك"
+      document.getElementById("no-plan-message").style.display = "none";
+    } else {
+      // ❌ مفيش اشتراك - إظهار الرسالة
+      document.getElementById("no-plan-message").style.display = "block";
+    }
+  })
+  .catch(error => {
+    console.error("Error fetching latest plan:", error);
+  });
+
+
+
+
+
+      
+
+  
+
+
+
+
+
+    } else {
+      window.location.href = "login.html"; // لو مش مسجل دخوله
+    }
+  });
+
+//log out button 
+
+
+// زر تسجيل الخروج
+document.querySelector(".logout-button").addEventListener("click", () => {
+  auth.signOut().then(() => {
+    window.location.href = "home.html"; // يرجعك للصفحة الرئيسية
+  }).catch(error => {
+    console.error("Error signing out:", error);
+  });
+});
+
+
+
+
+document.querySelector(".upload-button").addEventListener("click", () => {
+  document.getElementById("avatar-input").click();
+});
+
+document.getElementById("avatar-input").addEventListener("change", async (e) => {
+  const file = e.target.files[0];
+  if (file) {
+    const user = auth.currentUser;
+    const storageRef = firebase.storage().ref(`avatars/${user.uid}`);
+    await storageRef.put(file);
+    const downloadURL = await storageRef.getDownloadURL();
+    document.getElementById("avatar").src = downloadURL;
+
+    // Save the URL in Firestore
+    await db.collection("users").doc(user.uid).update({
+      avatar: downloadURL
+    });
+  }
+});
+
+
+
+</script>
+</body>
+
+</html>

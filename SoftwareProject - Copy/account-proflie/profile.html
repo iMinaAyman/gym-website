@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile Page</title>
+    <link rel="stylesheet" href="account.css">
+</head>
+
+<body>
+
+
+
+    <div class="container">
+        <button class="back-button" onclick="location.href='../Main.html'">
+
+            <span class="arrow">←</span>
+            Back to Home
+        </button>
+
+        <div class="profile-card">
+            <div class="profile-image">
+                <img id="avatar" src="https://images.unsplash.com/photo-1633332755192-727a05c4013d?w=400&h=400&fit=crop"
+                    alt="Profile">
+                <button class="upload-button">Upload Avatar</button>
+                <input type="file" id="avatar-input" accept="image/*" style="display: none;">
+            </div>
+
+            <div class="profile-info">
+                <h1>Xerevona</h1>
+            </div>
+
+            <div class="profile-details">
+                <div class="detail">
+                    <h3>Email</h3>
+                    <p>fakemail.com</p>
+                </div>
+                <div class="detail">
+                    <h3>Location</h3>
+                    <p>New York, USA</p>
+                </div>
+                <div class="detail">
+                    <h3>Member Since</h3>
+                    <p>January 2024</p>
+                </div>
+            </div>
+
+            <div class="trainer-section">
+                <h3>Trainer</h3>
+                <div class="trainer-card">
+                    <img src="https://images.unsplash.com/photo-1597347343908-2937e7dcc560?w=400&h=400&fit=crop"
+                        alt="Trainer">
+                    <div class="trainer-info">
+                        <h4>Jordan Belfort</h4>
+                        <p>Professional Fitness Trainer</p>
+                    </div>
+                </div>
+            </div>
+
+            <button class="subscribe-button">Subscribe</button>
+
+            <div class="teams-section">
+                <h3>
+                    <i class='bx bx-dumbbell'></i>
+                    Subscribed Plans
+                </h3>
+                <div id="teams-container" class="teams-container">
+                    <p class="no-teams">You haven't subscribed to any Plans yet.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="a-script.js"></script>
+</body>
+
+</html>
